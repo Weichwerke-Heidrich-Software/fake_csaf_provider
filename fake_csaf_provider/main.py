@@ -48,4 +48,7 @@ if __name__ == '__main__':
     host = '127.0.0.1'
     if domain != 'localhost':
         host = '0.0.0.0'
-    app.run(host=host, port=port, debug=True, ssl_context=ssl_ctx)
+    # No debug mode: its reloader forks a second process (so the PID recorded
+    # by scripts/run.sh would not be the serving process) and it would expose
+    # the interactive debugger.
+    app.run(host=host, port=port, debug=False, ssl_context=ssl_ctx)

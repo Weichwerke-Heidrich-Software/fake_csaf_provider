@@ -19,6 +19,8 @@ To get started, run `scripts/setup.sh`. This generates a fake TLS certificate fo
 
 The heart of the project is the Flask server coded in `fake_csaf_provider/`. It can be started and stopped using `scripts/run.sh` and `scripts/stop.sh`. The scripts are merely there for convenience, the server can easily be run directly using a Python interpreter.
 
+When started via `scripts/run.sh`, the server runs in the background and writes all of its output (including request logs and startup errors) to `/tmp/fake_csaf_provider.log` instead of the terminal; the file is overwritten on each start. Set `FAKE_CSAF_LOG_FILE` to use a different path. `scripts/run.sh` waits until the server accepts connections and exits with an error (printing the log) if the server fails to start. When run directly or within Docker, the server logs to stdout/stderr as usual.
+
 By default, the server runs on `localhost:34443`. You can specify the environment variables `FAKE_CSAF_DOMAIN` and `FAKE_CSAF_PORT` to adjust this behaviour. If you set the domain to anything other than "localhost", the server will bind to "0.0.0.0" instead of the loopback address.
 
 ### Running within Docker
