@@ -55,7 +55,7 @@ The server can provide OpenPGP signatures for CSAF documents, which is required 
 
 #### Generating OpenPGP Keys
 
-The setup script automatically generates an OpenPGP key pair. To create a new key pair manually:
+The setup script automatically generates an OpenPGP key pair, together with the TLS certificates (see `scripts/create_crypto_files.sh`, which can also create them for another domain and output directory). To create a new key pair manually:
 
 ```sh
 python3 -m fake_openpgp_key.main
